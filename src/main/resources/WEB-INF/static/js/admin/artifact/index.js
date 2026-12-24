@@ -43,9 +43,9 @@ function addLink(d) {
 function copyUrl(url) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function() {
-            layer.msg('已复制到剪贴板');
+            layer.msg(commonStr.copiedToClip);
         }).catch(function() {
-            layer.msg('复制失败');
+            layer.msg(commonStr.copyFailed);
         });
     } else {
         // fallback for older browsers
@@ -57,9 +57,9 @@ function copyUrl(url) {
         textarea.select();
         try {
             document.execCommand('copy');
-            layer.msg('已复制到剪贴板');
+            layer.msg(commonStr.copiedToClip);
         } catch (e) {
-            layer.msg('复制失败');
+            layer.msg(commonStr.copyFailed);
         }
         document.body.removeChild(textarea);
     }
@@ -95,7 +95,7 @@ function viewLog(jobId) {
             if (logRes && logRes.code == 200 && logRes.data && logRes.data.length > 0) {
                 var logs = logRes.data;
                 var html = '';
-                html += '<div style="margin-bottom:10px"><button class="layui-btn layui-btn-xs layui-btn-normal" onclick="downloadLog()"><i class="layui-icon layui-icon-download-circle"></i> 下载日志</button></div>';
+                html += '<div style="margin-bottom:10px"><button class="layui-btn layui-btn-xs layui-btn-normal" onclick="downloadLog()"><i class="layui-icon layui-icon-download-circle"></i> ' + commonStr.downloadLog + '</button></div>';
                 html += '<div id="logContent">';
                 for (var i = 0; i < logs.length; i++) {
                     html += '<pre style="margin:0;white-space:pre-wrap;word-break:break-all">' + escHtml(logs[i].log) + '</pre>';
@@ -103,7 +103,7 @@ function viewLog(jobId) {
                 html += '</div>';
                 layer.open({
                     type: 1,
-                    title: '日志 - Job #' + jobId,
+                    title: commonStr.logJobTitle + jobId,
                     area: ['900px', '600px'],
                     content: '<div style="padding:15px;max-height:550px;overflow:auto">' + html + '</div>',
                     shadeClose: true,
@@ -112,27 +112,27 @@ function viewLog(jobId) {
             } else {
                 var summary = '';
                 if (jobInfo) {
-                    var statusMap = {0:'下载中',1:'完成',2:'异常'};
+                    var statusMap = {0:commonStr.downloading,1:commonStr.done,2:commonStr.abnormal};
                     var statusText = statusMap[jobInfo.status] || jobInfo.status;
                     summary += '<div style="margin-bottom:15px;padding:10px;background:#f8f8f8;border-radius:4px">';
-                    summary += '<div><b>状态：</b>' + statusText + '</div>';
-                    if (jobInfo.progress) summary += '<div><b>进度：</b>' + jobInfo.progress + '</div>';
-                    if (jobInfo.beginTime) summary += '<div><b>开始时间：</b>' + layui.util.toDateString(jobInfo.beginTime, 'yyyy-MM-dd HH:mm:ss') + '</div>';
-                    if (jobInfo.endTime) summary += '<div><b>结束时间：</b>' + layui.util.toDateString(jobInfo.endTime, 'yyyy-MM-dd HH:mm:ss') + '</div>';
+                    summary += '<div><b>' + commonStr.statusLabel + '</b>' + statusText + '</div>';
+                    if (jobInfo.progress) summary += '<div><b>' + commonStr.progressLabel + '</b>' + jobInfo.progress + '</div>';
+                    if (jobInfo.beginTime) summary += '<div><b>' + commonStr.beginTimeLabel + '</b>' + layui.util.toDateString(jobInfo.beginTime, 'yyyy-MM-dd HH:mm:ss') + '</div>';
+                    if (jobInfo.endTime) summary += '<div><b>' + commonStr.endTimeLabel + '</b>' + layui.util.toDateString(jobInfo.endTime, 'yyyy-MM-dd HH:mm:ss') + '</div>';
                     summary += '</div>';
                 }
                 layer.open({
                     type: 1,
-                    title: '日志 - Job #' + jobId,
+                    title: commonStr.logJobTitle + jobId,
                     area: ['600px', '400px'],
-                    content: '<div style="padding:15px">' + summary + '<div style="text-align:center;padding:30px;color:#999">暂无日志</div></div>',
+                    content: '<div style="padding:15px">' + summary + '<div style="text-align:center;padding:30px;color:#999">' + commonStr.noLog + '</div></div>',
                     shadeClose: true,
                     maxmin: true
                 });
             }
         }).fail(function() {
             layer.close(loadIdx);
-            layer.msg('获取日志失败');
+            layer.msg(commonStr.getLogFailed);
         });
     });
 }
@@ -143,7 +143,7 @@ function downloadLog() {
     for (var i = 0; i < pres.length; i++) {
         rawText += pres[i].textContent + '\n';
     }
-    if (!rawText) { layer.msg('无日志内容'); return; }
+    if (!rawText) { layer.msg(commonStr.noLogContent); return; }
     var blob = new Blob([rawText], { type: 'text/plain;charset=utf-8' });
     var link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -157,9 +157,9 @@ function downloadLog() {
 function add_finalStatus(d) {
     if (typeof d !== 'undefined' && d !== null && typeof d.finalStatus !== 'undefined' && d.finalStatus!==null) {
         if (d.finalStatus == 1) {
-            return '完成';
+            return commonStr.done;
         }else if(d.finalStatus == 2) {
-            return '异常';
+            return commonStr.abnormal;
         }else {
             return d.finalStatus;
         }
@@ -227,8 +227,8 @@ layui.code({
     preview: false,
     header: true,
     text: {
-      code: '多行文本,每行一条数据,格式为: <b>name,url,autoJob</b>,如果只有一列则为<b>url<b/>', // 默认:  </>
-      preview: '预览栏标题' // 默认: Preview
+      code: commonStr.multiLineFormat, // 默认:  </>
+      preview: commonStr.previewTitle // 默认: Preview
     }
 });
 
@@ -350,24 +350,24 @@ $('#addOver3').click(function(){
         , height: 'full-30'
         , even: true
         , url: ctx + '/api/artifact' //数据接口
-        , title: '用户表'
+        , title: commonStr.userTable
         , page: true //开启分页
         , limit: default_limit
         , limits: cfg.pageLimits
         , toolbar: '#toolbarDemo' //开启工具栏，此处显示默认图标，可以自定义模板，详见文档
         , defaultToolbar: ['filter', 'exports', 'print', { //自定义头部工具栏右侧图标。如无需自定义，去除该参数即可
-            title: '提示'
+            title: commonStr.prompt
             , layEvent: 'LAYTABLE_TIPS'
             , icon: 'layui-icon-tips'
         }]
         , totalRow: false //开启合计行
         , cols: [[ //表头
             {type: 'checkbox', fixed: 'left'}
-            , {field: 'id', title: 'id', width: 200, sort: true, fixed: 'left', totalRowText: '合计：'}
+            , {field: 'id', title: 'id', width: 200, sort: true, fixed: 'left', totalRowText: commonStr.totalRow}
             , {field: 'name', title: 'name', width: 200}
             , {field: 'url', title: 'url', width: 300, sort: true}
             , {field: 'autoJob', title: 'auto',width: 50, templet: "<div>{{d.autoJob === 1 ? 'yes' : ''}}</div>", }
-            , {field: 'lock', title: 'lock', templet: "<div>{{d.lock === 1 ? '锁' : ''}}</div>", width: 50 }
+            , {field: 'lock', title: 'lock', templet: "<div>{{d.lock === 1 ? '" + commonStr.locked + "' : ''}}</div>", width: 50 }
             , {field: 'finalStatus', title: 'final', width: 80, templet: add_finalStatus}
             , {field: 'etag', title: 'etag'}
             , {field: 'fileSize', title: 'fileSize', width: 120, templet: formatFileSize }
@@ -642,7 +642,7 @@ $('#addOver3').click(function(){
 
   //监听Tab切换
   element.on('tab(demo)', function(data){
-    layer.tips('切换了 '+ data.index +'：'+ this.innerHTML, this, {
+    layer.tips(commonStr.switchedTip + ' ' + data.index + commonStr.colon + this.innerHTML, this, {
       tips: 1
     });
   });})

@@ -37,16 +37,15 @@ input[name='param']{
                 <div class="layui-row layui-col-space15">
                     <div class="layui-col-md6">
                         <div class="layui-card">
-                            <div class="layui-card-header">项目介绍</div>
+                            <div class="layui-card-header">${i18n.get("about.intro")}</div>
                             <div class="layui-card-body">
-                                ${projectName}实现了二进制缓存文件下载，灵感来源于<a target="_blank" href="https://github.com/DaoCloud/public-binary-files-mirror">DaoCloud/public-binary-files-mirror</a>。<br/>
-                                实现了binary文件的管理以及下载缓存到本地文件系统或者s3存储。
+                                ${projectName} ${i18n.get("about.introDesc")}
                             </div>
                         </div>
                     </div>
                     <div class="layui-col-md6">
                         <div class="layui-card">
-                            <div class="layui-card-header">技术栈</div>
+                            <div class="layui-card-header">${i18n.get("about.techStack")}</div>
                             <div class="layui-card-body">
 <!--                                <li>JDK8</li>-->
                                 <li><a href="https://maven.apache.org/" target="_blank">Apache maven</a></li>
@@ -68,7 +67,7 @@ input[name='param']{
                 <div class="layui-row layui-col-space15">
                     <div class="layui-col-md6">
                         <div class="layui-card">
-                            <div class="layui-card-header">开发人员</div>
+                            <div class="layui-card-header">${i18n.get("about.developers")}</div>
                             <div class="layui-card-body">
                                 <table class="layui-hide" id="ID-table-demo-data"></table>
                             </div>
@@ -87,7 +86,7 @@ input[name='param']{
                 <div class="layui-row layui-col-space15">
                     <div class="layui-col-md6">
                         <div class="layui-card">
-                            <div class="layui-card-header">常见问题</div>
+                            <div class="layui-card-header">${i18n.get("about.faq")}</div>
                             <div class="layui-card-body">
 
 

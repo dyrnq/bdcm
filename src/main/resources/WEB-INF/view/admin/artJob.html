@@ -63,9 +63,9 @@ input[name='param']{
                             <div class="layui-input-split layui-input-prefix">status</div>
                             <select name="status">
                                 <option value=""></option>
-                                <option value="1">完成</option>
-                                <option value="0">下载中</option>
-                                <option value="2">失败</option>
+                                <option value="1">${i18n.get("commonStr.done")}</option>
+                                <option value="0">${i18n.get("commonStr.downloading")}</option>
+                                <option value="2">${i18n.get("commonStr.failed")}</option>
                             </select>
                         </div>
                     </div></div>
@@ -140,7 +140,7 @@ input[name='param']{
                 </div>
             </div>
             <div class="layui-form-item">
-                <label class="layui-form-label">自动下载</label>
+                <label class="layui-form-label">${i18n.get("commonStr.autoDownload")}</label>
                 <div class="layui-input-block">
                     <input type="checkbox" name="autoJob" title="ON|OFF" lay-skin="switch" value="1" checked lay-filter="demo-checkbox-filter">
                 </div>
@@ -223,7 +223,7 @@ input[name='param']{
     <div class="layui-btn-container">
         <button class="layui-btn layui-btn-sm layui-btn-normal" lay-event="add" style="display: none"><i class="layui-icon  layui-icon-add-1"></i></button>
         <button class="layui-btn layui-btn-sm" lay-event="deleteSelected"><i class="layui-icon  layui-icon-delete"></i></button>
-        <button class="layui-btn layui-btn-sm" lay-event="getCheckData" style="display: none">获取选中行数据</button>
+        <button class="layui-btn layui-btn-sm" lay-event="getCheckData" style="display: none">${i18n.get("commonStr.getSelected")}</button>
         <button class="layui-btn layui-btn-sm" lay-event="statusAll1" style="display: none">${i18n.get("commonStr.batchEnable")}</button>
         <button class="layui-btn layui-btn-sm" lay-event="statusAll0" style="display: none">${i18n.get("commonStr.batchDisable")}</button>
         <span id="yourDiv" class="layui-btn layui-btn-primary layui-border-red" style="display: none"></span>
