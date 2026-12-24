@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import lombok.extern.slf4j.Slf4j;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -16,12 +15,15 @@ import org.noear.solon.annotation.Mapping;
 import org.noear.solon.core.handle.Context;
 import org.noear.solon.core.handle.Result;
 import org.noear.solon.validation.annotation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Mapping("api/maven")
 @Controller
 @Valid
-@Slf4j
 public class MavenController extends ApiController {
+    private static final Logger log = LoggerFactory.getLogger(MavenController.class);
+
     static final String MAVEN_PATH = "https://repo1.maven.org/maven2/";
 
     static final Map<String, String> MIRROR = new LinkedHashMap<>();

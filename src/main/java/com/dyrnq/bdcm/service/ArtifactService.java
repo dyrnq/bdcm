@@ -26,7 +26,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
-import lombok.extern.slf4j.Slf4j;
 import okhttp3.Credentials;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -44,9 +43,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.helpers.MessageFormatter;
 
-@Slf4j
 @Component
 public class ArtifactService {
+    private static final Logger log = LoggerFactory.getLogger(ArtifactService.class);
 
     static Logger logger = LoggerFactory.getLogger(ArtifactService.class);
 

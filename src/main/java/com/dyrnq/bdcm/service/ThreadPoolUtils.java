@@ -2,12 +2,10 @@ package com.dyrnq.bdcm.service;
 
 import com.dyrnq.bdcm.GrabProps;
 import java.util.concurrent.*;
-import lombok.Getter;
 import org.noear.solon.annotation.Component;
 import org.noear.solon.annotation.Init;
 import org.noear.solon.annotation.Inject;
 
-@Getter
 @Component
 public class ThreadPoolUtils {
     static final int DEFAULT_CAPACITY = 1000;
@@ -109,5 +107,13 @@ public class ThreadPoolUtils {
     // 等待线程池终止
     public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
         return executorService.awaitTermination(timeout, unit);
+    }
+
+    public GrabProps getGrabProps() {
+        return this.grabProps;
+    }
+
+    public ExecutorService getExecutorService() {
+        return this.executorService;
     }
 }
