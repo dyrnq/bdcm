@@ -4,7 +4,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/4.9.3/spotbugs/etc/findbugsfilter.xsd">
 
-    <!-- Lombok @Data classes expose internal representation by design -->
+    <!-- Data classes expose internal representation by design -->
     <Match>
         <Or>
             <Class name="com.dyrnq.bdcm.GrabProps"/>
